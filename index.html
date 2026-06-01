@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+    <title>Labirintus Játék - Dokumentáció</title>
+</head>
+<body>
+
+<header>
+    <h1>⬛ Labirintus Játék</h1>
+    <nav>
+        <a href="#jatek">Játék</a>
+        <a href="#szerkeszto">Szerkesztő</a>
+        <a href="#karakterek">Karakterek</a>
+        <a href="indexEn.html" class="lang-switch">🌐 English</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h2>Labirintus Játék</h2>
+    <p>Fedezd fel a labirintus rejtett termeinek titkait! Keresd meg az összes kincses termet, majd juss ki a labirintusból!</p>
+</div>
+
+<!-- JÁTÉK BEMUTATÁSA -->
+<div class="section" id="jatek">
+    <h3>A játékról</h3>
+    <p>
+        A játékban egy labirintusban kell navigálnod. A célod, hogy megtaláld az összes kincses termet (<strong>█</strong>), 
+        majd ezután kijuss a labirintusból valamelyik bejáraton.
+    </p>
+    <p>
+        Indításkor meg kell adnod a labirintust tartalmazó fájl nevét (.txt kiterjesztés). 
+        A játék ezután betölti a pályát, és a játékos az egyik bejárattól indul.
+    </p>
+    <img src="Játékos a labirintusban.png" alt="Játékos a labirintusban">
+
+    <h3 style="margin-top: 32px;">Irányítás</h3>
+    <p>A játékost billentyűzetről irányíthatod:</p>
+    <div class="keys">
+        <div class="key-item"><span>W</span> – Észak (fel)</div>
+        <div class="key-item"><span>A</span> – Nyugat (bal)</div>
+        <div class="key-item"><span>S</span> – Dél (le)</div>
+        <div class="key-item"><span>D</span> – Kelet (jobb)</div>
+    </div>
+    <p>A program mindig jelzi, hogy az adott pozícióból merre lehet tovább haladni.</p>
+
+    <h3 style="margin-top: 32px;">Fedett térkép mód</h3>
+    <p>
+        A játék nehezebb változatában indulásnál nem látod a teljes labirintust. 
+        Csak azok a részek láthatók, amelyeket már bejártál korábban.
+    </p>
+    <img src="Felfedező mód.png" alt="Felfedező mód">
+
+    <h3 style="margin-top: 32px;">Kijutás a labirintusból</h3>
+    <p>
+        Ha olyan pozícióban vagy, ahonnan egy lépéssel ki lehet jutni a labirintusból, 
+        és ezt a lépést meg is teszed, a program megkérdezi: <em>„Biztosan ki akarsz lépni?"</em>
+    </p>
+    <div class="warning-box">
+        ⚠️ Figyelj! Ha még nem találtad meg az összes termet, érdemes visszamenni és folytatni a felfedezést.
+    </div>
+
+    <h3 style="margin-top: 32px;">Mentés és betöltés</h3>
+    <p>
+        Játék közben bármikor mentheted az állapotot. A mentési fájl neve megegyezik a térképfájl nevével, 
+        de <strong>.SAV</strong> kiterjesztéssel. Például ha a térkép neve <code>minta.txt</code>, 
+        akkor a mentés <code>minta.SAV</code> lesz.
+    </p>
+    <div class="tip-box">
+        💡 Tipp: A mentést érdemes rendszeresen elvégezni, hogy ne kelljen az elejéről kezdeni, ha megszakítod a játékot.
+    </div>
+
+    <h3 style="margin-top: 32px;">Tippek a játékhoz</h3>
+    <div class="tip-box">💡 Ha eltévedtél, kövesd a járatokat szisztematikusan – mindig menj el az egyik irányba a végéig, majd fordulj vissza.</div>
+    <div class="tip-box">💡 A program jelzi, hány termet találtál meg eddig – ezt figyeld, hogy tudja, mikor vagy közel a célhoz.</div>
+    <div class="tip-box">💡 Fedett módban érdemes menteni, mielőtt ismeretlen területre lépsz.</div>
+</div>
+
+<!-- KARAKTEREK BEMUTATÁSA -->
+<div class="section" id="karakterek">
+    <h3>Térkép karakterek</h3>
+    <p>A labirintus térképe szöveges fájlban van tárolva. Az alábbi karakterek fordulhatnak elő:</p>
+
+    <table class="char-table">
+        <thead>
+            <tr>
+                <th>Karakter</th>
+                <th>Jelentés</th>
+                <th>Irányok</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>.</td><td>Kitöltő rész (fal)</td><td>–</td></tr>
+            <tr><td>█</td><td>Kincses terem</td><td>–</td></tr>
+            <tr><td>═</td><td>Vízszintes járat</td><td>Nyugat ↔ Kelet</td></tr>
+            <tr><td>║</td><td>Függőleges járat</td><td>Észak ↕ Dél</td></tr>
+            <tr><td>╔</td><td>Sarok (jobb-le)</td><td>Kelet, Dél</td></tr>
+            <tr><td>╗</td><td>Sarok (bal-le)</td><td>Nyugat, Dél</td></tr>
+            <tr><td>╚</td><td>Sarok (jobb-fel)</td><td>Kelet, Észak</td></tr>
+            <tr><td>╝</td><td>Sarok (bal-fel)</td><td>Nyugat, Észak</td></tr>
+            <tr><td>╦</td><td>T-elágazás (le)</td><td>Nyugat, Kelet, Dél</td></tr>
+            <tr><td>╩</td><td>T-elágazás (fel)</td><td>Nyugat, Kelet, Észak</td></tr>
+            <tr><td>╠</td><td>T-elágazás (jobb)</td><td>Észak, Dél, Kelet</td></tr>
+            <tr><td>╣</td><td>T-elágazás (bal)</td><td>Észak, Dél, Nyugat</td></tr>
+            <tr><td>╬</td><td>Kereszteződés</td><td>Minden irány</td></tr>
+        </tbody>
+    </table>
+
+    <img src="Labirintus mintakép.png" alt="Labirintus mintakép">
+    <img src="Minta tartalma.png" alt="Minta txt tartalom">
+</div>
+
+<!-- SZERKESZTŐ BEMUTATÁSA -->
+<div class="section" id="szerkeszto">
+    <h3>Térképszerkesztő</h3>
+    <p>
+        A szerkesztő program segítségével saját labirintust lehet létrehozni vagy meglévőt módosítani. 
+        A szerkesztett térkép szöveges fájlként (.txt) menthető, amelyet aztán a játék be tud tölteni.
+    </p>
+    <p>
+        A szerkesztő grafikus felületen működik, ahol a labirintus térképét karakterek segítségével lehet összeállítani. 
+        Megadható az egyes járat-, sarok-, elágazás- és terem karakterek, valamint a fal karakterek az egész térképre.
+    </p>
+
+    <h3 style="margin-top: 32px;">Alapvető funkciók</h3>
+    <ul>
+        <li><strong>Új térkép létrehozása:</strong> Megadod a térkép méretét (sorok és oszlopok száma), majd szerkeszteni kezdheted.</li>
+        <li><strong>Meglévő térkép betöltése:</strong> A szerkesztő képes korábban mentett .txt térképeket betölteni módosításhoz.</li>
+        <li><strong>Karakterek elhelyezése:</strong> Az összes megengedett karaktert (járatok, termek, falak) elhelyezheted a térképen.</li>
+        <li><strong>Térképpontosság ellenőrzése:</strong> A szerkesztő automatikusan ellenőrzi, hogy a térkép konzisztens-e.</li>
+        <li><strong>Mentés:</strong> A szerkesztett térképet a szerkesztő .txt kiterjesztéssel menti el, amit később a játék be tud tölteni.</li>
+    </ul>
+
+    <h3 style="margin-top: 32px;">A szerkesztő szabályai</h3>
+    <p>
+        A szerkesztő biztosítja, hogy a létrehozott térkép helyes és játszható legyen. 
+        Az alábbi validációs szabályok automatikusan érvényre jutnak:
+    </p>
+    <div class="warning-box">
+        ⚠️ <strong>Kijárat szükséges:</strong> A térképnek rendelkeznie kell legalább egy kijárattal (járat a térkép szélén).
+    </div>
+    <div class="warning-box">
+        ⚠️ <strong>Terem szükséges:</strong> A térképnek lennie kell legalább egy kincses teremnek (<strong>█</strong>).
+    </div>
+    <div class="warning-box">
+        ⚠️ <strong>Konzisztencia:</strong> Minden járat karakternek megfelelő szomszédokkal kell csatlakoznia (nem lehet elszigetelt járat).
+    </div>
+    <div class="warning-box">
+        ⚠️ <strong>Érvényes karakterek:</strong> Csak az engedélyezett karaktereket (. █ ═ ║ ╔ ╗ ╚ ╝ ╦ ╩ ╠ ╣ ╬) lehet használni.
+    </div>
+
+    <h3 style="margin-top: 32px;">Munkamenet-kezelés</h3>
+    <p>
+        A szerkesztő szerkesztés közben figyelmeztet az esetleges problémákra. 
+        Bizonyos hibákat azonnal jeleez (például szabálytalan karaktereket vagy összekapcsolatlan járatokat), 
+        míg másokat csak a mentés során ellenőriz.
+    </p>
+
+    <h3 style="margin-top: 32px;">Tippek a szerkesztéshez</h3>
+    <div class="tip-box">
+        💡 <strong>Kezdj egyszerűen:</strong> Készíts egy alapvető térkép vázat járat karakterek segítségével, 
+        majd majd fejleszd tovább a részleteket.
+    </div>
+    <div class="tip-box">
+        💡 <strong>Használj a karaktereket:</strong> A sarkok (<code>╔ ╗ ╚ ╝</code>) és elágazások 
+        (<code>╦ ╩ ╠ ╣ ╬</code>) segítségével változatos, érdekes labirintusokat hozhatsz létre.
+    </div>
+    <div class="tip-box">
+        💡 <strong>Helyezz el terméket:</strong> A játéknak érdekes legyen, ezért helyezz el több kincses termet (<strong>█</strong>) 
+        a labirintus különböző helyeire.
+    </div>
+    <div class="tip-box">
+        💡 <strong>Tesztelj:</strong> Miután kész a térképed, töltsd be a játékban és játssz rajta – ez segít felismerni 
+        a szerkesztéskor hiányolt hibákat.
+    </div>
+    <div class="tip-box">
+        💡 <strong>Mentsd el a jellegzetes térképeket:</strong> Ha szerezesz egy jó labirintust, 
+        adj neki értelmes nevet, hogy később könnyedén megtaláld.
+    </div>
+
+    <h3 style="margin-top: 32px;">Fájlformátum</h3>
+    <p>
+        A szerkesztő által mentett fájlok egyszerű szöveges fájlok (.txt kiterjesztés), 
+        amelyek soronként a térkép egy-egy sorát tartalmazzák. 
+        Az alábbi szerkezettel rendelkeznek:
+    </p>
+    <div style="background: #f0f0f0; padding: 10px; border-radius: 5px; font-family: monospace; white-space: pre-wrap; overflow-x: auto;">
+════════════
+║██░░░░░░░║
+║░╔═════╗░║
+║░║░░░░░║░║
+║░║░██░░║░║
+════════════
+    </div>
+    <p style="font-size: 0.9em; margin-top: 10px;">
+        A fájl közvetlenül a karaktereket tartalmazza, egy-egy sorban. 
+        Szóközök, tabulátorok vagy egyéb formázás nélkül.
+    </p>
+</div>
+
+<footer>
+    <p>Labirintus Játék | Mechwart András Gépipari és Informatika Technikum</p>
+</footer>
+
+</body>
+</html>

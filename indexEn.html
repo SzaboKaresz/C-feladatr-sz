@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Labyrinth Game - Documentation</title>
+</head>
+<body>
+
+<header>
+    <h1>⬛ Labyrinth Game</h1>
+    <nav>
+        <a href="#game">Game</a>
+        <a href="#editor">Editor</a>
+        <a href="#characters">Characters</a>
+        <a href="index.html" class="lang-switch">🌐 Magyar</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h2>Labyrinth Game</h2>
+    <p>Explore the hidden rooms of the labyrinth! Find all the treasure rooms, then find your way out!</p>
+</div>
+
+<!-- GAME SECTION -->
+<div class="section" id="game">
+    <h3>About the game</h3>
+    <p>
+        In this game you navigate through a labyrinth. Your goal is to find all the treasure rooms (<strong>█</strong>), 
+        and then exit the labyrinth through one of the entrances.
+    </p>
+    <p>
+        At startup you need to provide the name of the map file (.txt extension). 
+        The game then loads the map and the player starts at one of the entrances.
+    </p>
+    <img src="Játékos_a_labirintusban.jpg" alt="Player in the labyrinth">
+
+    <h3 style="margin-top: 32px;">Controls</h3>
+    <p>You control the player using the keyboard:</p>
+    <div class="keys">
+        <div class="key-item"><span>W</span> – North (up)</div>
+        <div class="key-item"><span>A</span> – West (left)</div>
+        <div class="key-item"><span>S</span> – South (down)</div>
+        <div class="key-item"><span>D</span> – East (right)</div>
+    </div>
+    <p>The program always shows which directions you can move from your current position.</p>
+
+    <h3 style="margin-top: 32px;">Hidden map mode</h3>
+    <p>
+        In the harder version of the game you cannot see the full labyrinth at the start. 
+        Only the areas you have already visited are visible.
+    </p>
+    <img src="Játékos_a_labirintusban_felfedező_módban.jpg" alt="Explorer mode">
+
+    <h3 style="margin-top: 32px;">Exiting the labyrinth</h3>
+    <p>
+        If you are at a position where one step would take you out of the labyrinth 
+        and you press that direction key, the program will ask: <em>"Are you sure you want to exit?"</em>
+    </p>
+    <div class="warning-box">
+        ⚠️ Warning! If you haven't found all the rooms yet, it's worth going back and continuing your exploration.
+    </div>
+
+    <h3 style="margin-top: 32px;">Saving and loading</h3>
+    <p>
+        You can save your progress at any time during the game. The save file name matches the map file name 
+        but with a <strong>.SAV</strong> extension. For example if the map is called <code>minta.txt</code>, 
+        the save file will be <code>minta.SAV</code>.
+    </p>
+    <div class="tip-box">
+        💡 Tip: Save regularly so you don't have to start over if you quit the game.
+    </div>
+
+    <h3 style="margin-top: 32px;">Tips</h3>
+    <div class="tip-box">💡 If you get lost, follow corridors systematically – always go in one direction until the end, then come back.</div>
+    <div class="tip-box">💡 The program shows how many rooms you have found so far – watch this to know when you are close to the goal.</div>
+    <div class="tip-box">💡 In hidden map mode, save before stepping into unknown territory.</div>
+</div>
+
+<!-- CHARACTERS SECTION -->
+<div class="section" id="characters">
+    <h3>Map characters</h3>
+    <p>The labyrinth map is stored in a text file. The following characters can appear:</p>
+
+    <table class="char-table">
+        <thead>
+            <tr>
+                <th>Character</th>
+                <th>Meaning</th>
+                <th>Directions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>.</td><td>Filler (wall)</td><td>–</td></tr>
+            <tr><td>█</td><td>Treasure room</td><td>–</td></tr>
+            <tr><td>═</td><td>Horizontal corridor</td><td>West ↔ East</td></tr>
+            <tr><td>║</td><td>Vertical corridor</td><td>North ↕ South</td></tr>
+            <tr><td>╔</td><td>Corner (right-down)</td><td>East, South</td></tr>
+            <tr><td>╗</td><td>Corner (left-down)</td><td>West, South</td></tr>
+            <tr><td>╚</td><td>Corner (right-up)</td><td>East, North</td></tr>
+            <tr><td>╝</td><td>Corner (left-up)</td><td>West, North</td></tr>
+            <tr><td>╦</td><td>T-junction (down)</td><td>West, East, South</td></tr>
+            <tr><td>╩</td><td>T-junction (up)</td><td>West, East, North</td></tr>
+            <tr><td>╠</td><td>T-junction (right)</td><td>North, South, East</td></tr>
+            <tr><td>╣</td><td>T-junction (left)</td><td>North, South, West</td></tr>
+            <tr><td>╬</td><td>Crossroad</td><td>All directions</td></tr>
+        </tbody>
+    </table>
+
+    <img src="Labirintus mintakép.jpg" alt="Labyrinth sample map">
+    <img src="Minta_txt_tartalma__szerkesztett_pálya_.jpg" alt="Sample txt content">
+</div>
+
+<!-- EDITOR SECTION -->
+<div class="section" id="editor">
+    <h3>Map Editor</h3>
+    <p>
+        The editor program lets you create your own labyrinth or modify an existing one. 
+        The edited map can be saved as a text file (.txt) which the game can then load.
+    </p>
+    <p>
+        The editor works with a graphical user interface where you can assemble the labyrinth map using characters. 
+        You can place individual corridor, corner, junction, and treasure room characters, as well as wall characters throughout the map.
+    </p>
+
+    <h3 style="margin-top: 32px;">Basic Features</h3>
+    <ul>
+        <li><strong>Create a new map:</strong> Specify the map size (rows and columns), then start editing.</li>
+        <li><strong>Load an existing map:</strong> The editor can load previously saved .txt maps for modification.</li>
+        <li><strong>Place characters:</strong> You can place all allowed characters (corridors, treasure rooms, walls) on the map.</li>
+        <li><strong>Map validation:</strong> The editor automatically checks if the map is consistent and playable.</li>
+        <li><strong>Save:</strong> The edited map is saved with .txt extension, which can be loaded by the game later.</li>
+    </ul>
+
+    <h3 style="margin-top: 32px;">Editor Rules</h3>
+    <p>
+        The editor ensures that the created map is correct and playable. 
+        The following validation rules are automatically enforced:
+    </p>
+    <div class="warning-box">
+        ⚠️ <strong>Entrance required:</strong> The map must have at least one entrance (corridor at the edge of the map).
+    </div>
+    <div class="warning-box">
+        ⚠️ <strong>Treasure room required:</strong> The map must contain at least one treasure room (<strong>█</strong>).
+    </div>
+    <div class="warning-box">
+        ⚠️ <strong>Consistency:</strong> Every corridor character must be properly connected to its neighbors (no isolated corridors).
+    </div>
+    <div class="warning-box">
+        ⚠️ <strong>Valid characters only:</strong> Only allowed characters (. █ ═ ║ ╔ ╗ ╚ ╝ ╦ ╩ ╠ ╣ ╬) can be used.
+    </div>
+
+    <h3 style="margin-top: 32px;">Session Management</h3>
+    <p>
+        The editor provides warnings about potential issues during editing. 
+        Some errors are reported immediately (such as invalid characters or disconnected corridors), 
+        while others are only checked during the save operation.
+    </p>
+
+    <h3 style="margin-top: 32px;">Tips for Editing</h3>
+    <div class="tip-box">
+        💡 <strong>Start simple:</strong> Begin with a basic map skeleton using corridor characters, 
+        then gradually add more details.
+    </div>
+    <div class="tip-box">
+        💡 <strong>Use the characters effectively:</strong> Corners (<code>╔ ╗ ╚ ╝</code>) and junctions 
+        (<code>╦ ╩ ╠ ╣ ╬</code>) help you create interesting and varied labyrinths.
+    </div>
+    <div class="tip-box">
+        💡 <strong>Place treasure rooms strategically:</strong> To make the game interesting, place multiple treasure rooms (<strong>█</strong>) 
+        in different parts of the labyrinth.
+    </div>
+    <div class="tip-box">
+        💡 <strong>Test your maps:</strong> After you finish the map, load it in the game and play through it – 
+        this helps identify any issues you might have missed during editing.
+    </div>
+    <div class="tip-box">
+        💡 <strong>Save your good maps:</strong> When you create a good labyrinth, 
+        give it a meaningful name so you can easily find it later.
+    </div>
+
+    <h3 style="margin-top: 32px;">File Format</h3>
+    <p>
+        Files saved by the editor are simple text files (.txt extension) 
+        that contain one row of the map per line. 
+        They have the following structure:
+    </p>
+    <div style="background: #f0f0f0; padding: 10px; border-radius: 5px; font-family: monospace; white-space: pre-wrap; overflow-x: auto;">
+════════════
+║██░░░░░░░║
+║░╔═════╗░║
+║░║░░░░░║░║
+║░║░██░░║░║
+════════════
+    </div>
+    <p style="font-size: 0.9em; margin-top: 10px;">
+        The file contains the characters directly, one per row. 
+        No spaces, tabs, or other formatting are included.
+    </p>
+</div>
+
+<footer>
+    <p>Labyrinth Game | Mechwart András Gépipari és Informatika Technikum </p>
+</footer>
+
+</body>
+</html>
